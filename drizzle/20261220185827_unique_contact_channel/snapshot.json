@@ -1,0 +1,64 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "ad925292-8140-4cd4-974d-792eb06d16d7",
+  "prevIds": [
+    "14457330-59e5-4e23-a885-db3af1b5efda"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "conversations",
+        "conversations_contact_channel_unique"
+      ],
+      "writes": [
+        "s|idx|public.conversations_contact_channel_unique",
+        "n|idx|public.conversations_contact_channel_unique",
+        "e|idx|public.conversations_contact_channel_unique",
+        "n|rel|public.conversations_contact_channel_unique"
+      ],
+      "reads": [
+        "n|tbl|public.conversations",
+        "n|sch|public",
+        "n|col|public.conversations.contact_id",
+        "n|col|public.conversations.channel"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "conversations",
+        "name": "conversations_contact_channel_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "contact_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "channel",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    }
+  ]
+}

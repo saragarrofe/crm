@@ -1,4 +1,4 @@
-import { boolean, pgEnum, pgTable, timestamp, uuid, varchar, text, primaryKey } from "drizzle-orm/pg-core";
+import { boolean, pgEnum, pgTable, timestamp, uuid, varchar, text, primaryKey, uniqueIndex } from "drizzle-orm/pg-core";
 
 
 export const salesStages = pgEnum('sales_stages', ['new', 'contacted', 'qualified', 'proposal', 'negotiation', 'won', 'lost', 'archived']);
@@ -42,7 +42,10 @@ export const conversationsTable = pgTable('conversations', {
   channel: conversationChannels().notNull(),
   last_message_at: timestamp({ withTimezone: true }),
   created_at: timestamp({ withTimezone: true }).notNull().defaultNow(),
-});
+},
+  (table) => [
+    uniqueIndex('conversations_contact_channel_unique').on(table.contact_id, table.channel),
+  ],);
 
 export const messagesTable = pgTable('messages', {
   id: uuid('id').primaryKey().defaultRandom(),

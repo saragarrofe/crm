@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "conversations_contact_channel_unique" ON "conversations" ("contact_id","channel");
