@@ -1,4 +1,3 @@
-import "dotenv/config";
 import { reset } from "drizzle-seed";
 import * as schema from "./schema";
 import { db } from "./client";
