@@ -1,0 +1,22 @@
+import 'server-only'
+
+import { db } from "@/db";
+import { contactsTable } from "@/db/schema";
+import { isNull } from "drizzle-orm";
+
+export async function contacts () {
+    return await db.select({
+      id: contactsTable.id,
+      firstName: contactsTable.first_name,
+      lastName: contactsTable.last_name,
+      email: contactsTable.email,
+      phone: contactsTable.phone,
+      isClient: contactsTable.is_client,
+      isProvider: contactsTable.is_provider,
+      salesStage: contactsTable.sales_stage,
+    })
+    .from(contactsTable)
+    .where(isNull(contactsTable.deleted_at))
+    .orderBy(contactsTable.first_name);
+
+}
