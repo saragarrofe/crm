@@ -4,7 +4,7 @@ import { db } from "@/db";
 import { contactsTable } from "@/db/schema";
 import { isNull } from "drizzle-orm";
 
-export async function contacts () {
+export async function fetchContacts () {
     return await db.select({
       id: contactsTable.id,
       firstName: contactsTable.first_name,

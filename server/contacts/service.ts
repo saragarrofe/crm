@@ -1,5 +1,7 @@
-import { contacts } from "@/server/contacts/fetchers";
+import 'server-only'
 
-export function getContacts () {
-    return contacts();
+import { fetchContacts } from "./fetchers";
+
+export async function getContacts () {
+    return await fetchContacts();
 }
