@@ -17,6 +17,5 @@ export async function fetchContacts () {
     })
     .from(contactsTable)
     .where(isNull(contactsTable.deleted_at))
-    .orderBy(contactsTable.first_name);
-
+    .orderBy(contactsTable.first_name, contactsTable.last_name, contactsTable.id);
 }

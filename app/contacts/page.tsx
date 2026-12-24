@@ -1,6 +1,5 @@
 import { Suspense } from "react";
-import ContactsSection from "./ContactsDataServer";
-
+import ContactsSection from "./ContactsSection";
 
 
 export default function ContactsPage() {
