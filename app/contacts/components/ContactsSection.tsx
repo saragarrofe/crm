@@ -1,5 +1,5 @@
 import { getContacts } from "@/server/contacts/service";
-import ContactsList from "./components/ContactList";
+import ContactsList from "./ContactList";
 
 
 export default async function ContactsSection() {
