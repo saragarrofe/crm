@@ -14,7 +14,7 @@ interface Props {
   contacts: Contact[];
 }
 
-export default function ContactsList({ contacts }: Props) {
+export default function ContactsTable({ contacts }: Props) {
   if (contacts.length === 0) {
     return <p className="text-muted-foreground">No contacts found</p>;
   }

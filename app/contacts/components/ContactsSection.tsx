@@ -1,9 +1,9 @@
 import { getContacts } from "@/server/contacts/service";
-import ContactsList from "./ContactList";
+import ContactsTable from "./ContactsTable";
 
 
 export default async function ContactsSection() {
       const data = await getContacts();
     
-      return ( <ContactsList contacts={data} /> )
+      return ( <ContactsTable contacts={data} /> )
 }
