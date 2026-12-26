@@ -3,6 +3,7 @@ import 'server-only'
 import { db } from "@/db";
 import { contactsTable } from "@/db/schema";
 import { isNull } from "drizzle-orm";
+import { NewContact } from '@/types/contacts';
 
 export async function fetchContacts () {
     return await db.select({
@@ -18,4 +19,16 @@ export async function fetchContacts () {
     .from(contactsTable)
     .where(isNull(contactsTable.deleted_at))
     .orderBy(contactsTable.first_name, contactsTable.last_name, contactsTable.id);
+}
+
+
+export async function insertContact(contact: NewContact): Promise<void> {
+
+    await db.insert(contactsTable).values({
+        first_name: contact.firstName,
+        last_name: contact.lastName,
+        email: contact.email,
+        phone: contact.phone,
+    });
+
 }

@@ -1,3 +1,6 @@
+import z from "zod";
+import { createContactSchema } from "@/schema/schema";
+
 export interface Contact {
     id: string;
     firstName: string;
@@ -8,3 +11,6 @@ export interface Contact {
     isProvider: boolean;
     salesStage?: string | null;
   }
+
+  export type CreateContact = z.infer<typeof createContactSchema>;
+  export type NewContact = Omit<CreateContact, 'phone'> & { phone?: string | null };
