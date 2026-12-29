@@ -1,12 +1,13 @@
-import 'server-only'
+import "server-only";
 
 import { db } from "@/db";
 import { contactsTable } from "@/db/schema";
-import { isNull } from "drizzle-orm";
-import { NewContact } from '@/types/contacts';
+import { eq, isNull } from "drizzle-orm";
+import { ContactLookup, NewContact } from "@/types/contacts";
 
-export async function fetchContacts () {
-    return await db.select({
+export async function fetchContacts() {
+  return await db
+    .select({
       id: contactsTable.id,
       firstName: contactsTable.first_name,
       lastName: contactsTable.last_name,
@@ -18,17 +19,41 @@ export async function fetchContacts () {
     })
     .from(contactsTable)
     .where(isNull(contactsTable.deleted_at))
-    .orderBy(contactsTable.first_name, contactsTable.last_name, contactsTable.id);
+    .orderBy(
+      contactsTable.first_name,
+      contactsTable.last_name,
+      contactsTable.id,
+    );
 }
 
+export async function findContactByEmail(
+  email: string,
+): Promise<ContactLookup | null> {
+  const [contact] = await db
+    .select({
+      id: contactsTable.id,
+      deletedAt: contactsTable.deleted_at,
+    })
+    .from(contactsTable)
+    .where(eq(contactsTable.email, email))
+    .limit(1);
 
-export async function insertContact(contact: NewContact): Promise<void> {
+  return contact ?? null;
+}
 
-    await db.insert(contactsTable).values({
-        first_name: contact.firstName,
-        last_name: contact.lastName,
-        email: contact.email,
-        phone: contact.phone,
-    });
+export async function insertContact(
+  contact: NewContact,
+): Promise<{ id: string } | null> {
+  const [contactCreated] = await db
+    .insert(contactsTable)
+    .values({
+      first_name: contact.firstName,
+      last_name: contact.lastName,
+      email: contact.email,
+      phone: contact.phone,
+    })
+    .onConflictDoNothing({ target: contactsTable.email })
+    .returning({ id: contactsTable.id });
 
+  return contactCreated ?? null;
 }

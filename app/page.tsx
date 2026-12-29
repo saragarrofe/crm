@@ -11,10 +11,8 @@ async function DatabaseTime() {
 
 export default function Page() {
   return (
-    <main>
-      <Suspense fallback={<p>Consultando hora...</p>}>
-        <DatabaseTime />
-      </Suspense>
-    </main>
+    <Suspense fallback={<p>Consultando hora...</p>}>
+      <DatabaseTime />
+    </Suspense>
   );
 }
