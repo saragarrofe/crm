@@ -1,3 +1,15 @@
+## Design system
+
+Este proyecto sigue el **Nexo CRM Design System**. Las reglas completas y los tokens
+están en [`docs/design-system.md`](docs/design-system.md) — léelo antes de crear UI.
+
+Reglas no negociables:
+- Usa **tokens** (`bg-primary`, `text-muted-foreground`, `border-border`, `rounded-md`…), nunca colores/radios/tamaños a mano (`#004534`, `emerald-800`, `rounded-[12px]`).
+- Jerarquía por **capas tonales + hairlines de 1px**, no sombras.
+- Tipografía: **Manrope** (`font-heading`, automática en `h1`–`h4`), **Work Sans** (body) y **Fira Code** (`font-mono`).
+- Contenido en **inglés**, **sentence case** ("New contact", "Dashboard").
+- Componentes: primitivos shadcn en `components/ui/` (kebab-case); componentes de feature en `app/**/components/` (PascalCase).
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
