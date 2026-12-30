@@ -1,6 +1,11 @@
 import "server-only";
 
-import { fetchContacts, findContactByEmail, insertContact } from "./repository";
+import {
+  clearDeletedAt,
+  fetchContacts,
+  findContactByEmail,
+  insertContact,
+} from "./repository";
 import { CreateContact, CreateContactResult } from "@/types/contacts";
 
 export async function getContacts() {
@@ -17,15 +22,28 @@ export async function createContact(
   const existing = await getContactByEmail(data.email);
 
   if (!existing) {
-    throw new Error("No se pudo crear ni localizar el contacto");
+    return {
+      ok: false,
+      reason: "common_error",
+    };
   }
 
   return {
     ok: false,
-    reason: existing?.deletedAt !== null ? "email_deleted" : "email_taken",
+    reason: existing.deletedAt !== null ? "email_deleted" : "email_taken",
   };
 }
 
 export async function getContactByEmail(email: string) {
   return await findContactByEmail(email);
+}
+
+export async function restoreContact(email: string) {
+  const contact = await getContactByEmail(email);
+
+  if (!contact) {
+    return null;
+  }
+
+  return await clearDeletedAt(contact.id);
 }

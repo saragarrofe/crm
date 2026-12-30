@@ -57,3 +57,15 @@ export async function insertContact(
 
   return contactCreated ?? null;
 }
+
+export async function clearDeletedAt(
+  id: string,
+): Promise<{ id: string } | null> {
+  const [contact] = await db
+    .update(contactsTable)
+    .set({ deleted_at: null })
+    .where(eq(contactsTable.id, id))
+    .returning({ id: contactsTable.id });
+
+  return contact ?? null;
+}

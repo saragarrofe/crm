@@ -19,7 +19,7 @@ export type ContactLookup = {
 
 export type CreateContactResult =
   | { ok: true }
-  | { ok: false; reason: "email_taken" | "email_deleted" };
+  | { ok: false; reason: "email_taken" | "email_deleted" | "common_error" };
 
 export type CreateContact = z.infer<typeof createContactSchema>;
 export type NewContact = Omit<CreateContact, "phone"> & {
