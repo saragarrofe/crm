@@ -45,5 +45,9 @@ export async function restoreContact(email: string) {
     return null;
   }
 
+  if (contact.deletedAt === null) {
+    return null;
+  }
+
   return await clearDeletedAt(contact.id);
 }

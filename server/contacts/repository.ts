@@ -63,7 +63,7 @@ export async function clearDeletedAt(
 ): Promise<{ id: string } | null> {
   const [contact] = await db
     .update(contactsTable)
-    .set({ deleted_at: null })
+    .set({ deleted_at: null, updated_at: new Date() })
     .where(eq(contactsTable.id, id))
     .returning({ id: contactsTable.id });
 
